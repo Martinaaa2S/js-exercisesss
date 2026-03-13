@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<script>
+// item #1
+let ID = prompt("Are you wearing your school ID? (yes/no)");
+ID=ID.toLowerCase();
+
+if (ID == "yes") {
+    alert("Welcome to the event!");
+} else {
+    alert("Please show your ID.");
+}
+
+// item #2
+let student = prompt("Are you a student? (yes/no)");
+let senior = prompt("Are you a senior citizen? (yes/no)");
+
+student=student.toLowerCase();
+senior=senior.toLowerCase();
+
+if (student == "yes" || senior == "yes") {
+    alert("You get a discounted fare.");
+} else {
+    alert("You will pay the regular fare.");
+}
+
+// item #3
+let quiz = prompt("Input your quiz score (0-100)");
+quiz = Number(quiz);
+
+if (quiz < 0 || quiz > 100) {
+    alert("Invalid score");
+} else if (quiz >= 90 && quiz <= 100) {
+    alert("Excellent");
+} else if (quiz >= 75 && quiz <= 89) {
+    alert("Good job");
+} else if (quiz >= 60 && quiz <= 74) {
+    alert("You passed");
+} else if (quiz < 60) {
+    alert("You need to review");
+}
+
+// item #4
+let promo = prompt("Choose the letter of your chosen data promo:\nA -> 1GB for 1 day\nB -> 5GB for 7 days\nC -> 10GB for 30 days");
+promo = promo.toUpperCase();
+
+switch(promo) {
+    case "A":
+        alert("1GB for 1 day");
+        break;
+    case "B":
+        alert("5GB for 7 days");
+        break;
+    case "C":
+        alert("10GB for 30 days");
+        break;
+    default:
+        alert("Invalid choice.");
+}
+
+// item #5
+let name = prompt("Enter your full name");
+name = name.toLowerCase();
+
+let vowelCount = 0;
+
+for (let i = 0; i < name.length; i++) {
+    if (name[i] === 'a' || name[i] === 'e' || name[i] === 'i' || name[i] === 'o' || name[i] === 'u') {
+        vowelCount++;
+    }
+}
+
+alert("Your name contains " + vowelCount + " vowel/s.");
+
+// item #6
+let username = prompt("Enter a username");
+
+let hasSpace = false;
+
+for (let i = 0; i < username.length; i++) {
+    if (username[i] === " ") {
+        hasSpace = true;
+        break;
+    }
+}
+
+if (username.length < 6) {
+    alert("Username must be at least 6 characters.");
+} else if (hasSpace) {
+    alert("Username must not contain spaces.");
+} else {
+    alert("Valid username.");
+}
+
+// item #7
+let correctPassword = "Grade9JS";
+let attempts = 0;
+let pass = prompt("Enter a password");
+
+while (attempts < 3) {
+    if (pass === correctPassword) {
+        alert("Login successful.");
+        break; // exit the loop if password is correct
+    } else {
+        attempts++;
+        if (attempts === 3) {
+            alert("Account locked.");
+            break;
+        }
+        pass = prompt("Incorrect password. Try again:");
+    }
+}
+
+</script>
+
+</body>
+</html>
